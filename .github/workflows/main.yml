@@ -31,11 +31,11 @@ jobs:
 
     # Execute gradlew command for running cucumber test
      -  name: Execute Web Automation Test
-        run: ./gradlew cucumber
+        run: ./gradlew cucumberWeb
 
     # Execute API
      -  name: Execute API Automation
-        run: ./gradlew apiTest
+        run: ./gradlew cucumberApi
 
     # Upload report
      - name: Upload Web Test Report
