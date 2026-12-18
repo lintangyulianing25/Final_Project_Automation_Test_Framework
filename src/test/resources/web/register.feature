@@ -5,7 +5,7 @@ Feature: Register
   Scenario: Register using valid username and password
     Given user is on demoblaze page for register
     When user click signup menu
-    And user input register username with "lintang_1237"
+    And user input register username with "lintang_1238"
     And user input register password with "lintang000"
     And user click signup button
     Then user able to see register success message "Sign up successful."
