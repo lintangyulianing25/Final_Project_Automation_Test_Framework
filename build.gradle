@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.55.0'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:6.4.1'
+
+    testImplementation 'io.cucumber:cucumber-java:7.20.1'
+    testImplementation 'io.cucumber:cucumber-junit:7.20.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'io.rest-assured:rest-assured:7.0.0'
+
+    testImplementation("org.json:json:20260814")
+    testImplementation("io.rest-assured:json-path-gpath:7.0.0")
+}
+
+configurations {
+    cucumberRuntime {
+        extendsFrom testImplementation, testRuntimeOnly
+    }
+}
+
+test {
+    useJUnit()
+}
+
+def tags = (findProperty('tags') == null) ?
+        'not @exclude' :
+        findProperty('tags') + ' and not @exclude'
+
+tasks.register('cucumberWeb', JavaExec) {
+    description = "Running Web Automation Test"
+
+    dependsOn assemble, compileTestJava
+
+    mainClass = "io.cucumber.core.cli.Main"
+
+    classpath = configurations.cucumberRuntime +
+            sourceSets.main.output +
+            sourceSets.test.output
+
+    args = [
+            '--plugin', 'html:reports/web-report.html',
+            '--plugin', 'json:reports/web-report.json',
+            '--plugin', 'pretty',
+            '--glue', 'com.lintang',
+            '--tags', '@web',
+            'src/test/resources'
+    ]
+}
+
+tasks.register('cucumberApi', JavaExec) {
+    description = "Running API Automation Test"
+
+    dependsOn assemble, compileTestJava
+
+    mainClass = "io.cucumber.core.cli.Main"
+
+    classpath = configurations.cucumberRuntime +
+            sourceSets.main.output +
+            sourceSets.test.output
+
+    args = [
+            '--plugin', 'html:reports/api-report.html',
+            '--plugin', 'json:reports/api-report.json',
+            '--plugin', 'pretty',
+            '--glue', 'com.lintang',
+            '--tags', '@api',
+            'src/test/resources'
+    ]
+}
