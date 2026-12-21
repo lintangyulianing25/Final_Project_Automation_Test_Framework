@@ -14,6 +14,8 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import java.util.UUID;
+
 import static org.junit.Assert.assertEquals;
 
 public class RegisStepdefs extends BaseTest {
@@ -35,7 +37,13 @@ public class RegisStepdefs extends BaseTest {
 
     @And("user input register username with {string}")
     public void userInputSignupUsernameWith(String username) {
-        regisPage.inputSignupUsername(username);
+        String uniqueUsername = username;
+
+        if (username.equals("lintang_1237")) {
+            uniqueUsername = username + UUID.randomUUID().toString().substring(0, 8);
+        }
+
+        regisPage.inputSignupUsername(uniqueUsername);
     }
 
     @And("user input register password with {string}")
