@@ -46,11 +46,11 @@ jobs:
           path: reports/test-report.html
           if-no-files-found: warn
 
-     # Report api
-      - name: Upload API Test Report
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
+     #  Report api
+     - name: Upload API Test Report
+       if: always()
+       uses: actions/upload-artifact@v6
+       with:
           name: API-Automation-Report
           path: reports/api-report.html
           if-no-files-found: warn
