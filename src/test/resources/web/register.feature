@@ -5,8 +5,8 @@ Feature: Register
   Scenario: Register using valid username and password
     Given user is on demoblaze page for register
     When user click signup menu
-    And user input register username with "lintang_1238"
-    And user input register password with "lintang000"
+    And user input register username with "lintang_1238a81f2c9d"
+    And user input register password with "lintang11"
     And user click signup button
     Then user able to see register success message "Sign up successful."
 
@@ -15,7 +15,7 @@ Feature: Register
     Given user is on demoblaze page for register
     When user click signup menu
     And user input register username with "lintang11"
-    And user input register password with "pass111"
+    And user input register password with "lintang11"
     And user click signup button
     Then user able to see register success message "This user already exist."
 

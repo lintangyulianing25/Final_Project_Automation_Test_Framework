@@ -39,7 +39,7 @@ public class RegisStepdefs extends BaseTest {
     public void userInputSignupUsernameWith(String username) {
         String uniqueUsername = username;
 
-        if (username.equals("lintang_1237")) {
+        if (!username.isEmpty() && !username.equals("lintang11")) {
             uniqueUsername = username + UUID.randomUUID().toString().substring(0, 8);
         }
 
